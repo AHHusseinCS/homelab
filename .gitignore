@@ -1,0 +1,29 @@
+# Keys and secrets
+*.pem
+*.key
+*.ppk
+*.kdbx
+id_rsa*
+id_ed25519*
+.env
+.env.*
+credentials
+credentials.*
+.aws/
+*accessKeys*.csv
+
+# VM disks, installers and snapshots
+*.qcow2
+*.img
+*.iso
+*.vmdk
+*.vdi
+*.vhdx
+
+# Unredacted pfSense backups
+config-*.xml
+
+# Private notes and editor files
+private/
+.vscode/
+*.swp
