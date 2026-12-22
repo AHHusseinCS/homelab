@@ -27,3 +27,13 @@ config-*.xml
 private/
 .vscode/
 *.swp
+*.pfx
+*.p12
+*.mem
+*.vmem
+*.dmp
+*.raw
+*.dd
+*.E01
+*.vmdk
+*.ova
