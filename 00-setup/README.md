@@ -1,7 +1,7 @@
 
 # Lab setup: KVM, labnet and pfSense
 
-Home lab rebuild (December 2026) of coursework labs College.
+Home lab rebuild (December 2026) of coursework labs from the Willis College Cybersecurity Analyst diploma.
 
 ## The network
 
@@ -15,13 +15,28 @@ Home lab rebuild (December 2026) of coursework labs College.
 
 1. KVM was only partly installed, so `virsh` wasn't found. I installed the missing packages.
 2. `libvirt` was missing from my groups because Linux only reads groups at login. I logged out and back in, then confirmed it with `id -nG`.
+3. While redoing this project I thought FW01's WAN address was produced by my modem/network. After sitting down and tracing the path, I remembered that it was produced by libvirt's virtual router (the `default` network).
 
 ## Versions
 
 - libvirt: 11.3.0
 - QEMU: 10.0.13
-- pfSense: to add after the install
+- pfSense: CE 2.9.2, installed with Netgate Installer v1.2
 
-## Screenshots
+## Evidence
 
-To add: network list, pfSense dashboard, working ping.
+Both networks active:
+
+```
+ Name      State    Autostart   Persistent
+--------------------------------------------
+ default   active   yes         yes
+ labnet    active   yes         yes
+```
+
+Network definition: [labnet.xml](labnet.xml)
+
+![pfSense dashboard](screenshots/01-dashboard.png)
+![Checksum offload disabled](screenshots/02-checksum-offload.png)
+![Ping to example.com from pfSense](screenshots/03-ping-test.png)
+![clean-base snapshot](screenshots/04-snapshot.png)
